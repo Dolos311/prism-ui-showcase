@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:prism_ui/icons/icons.dart';
 import 'package:prism_ui/prism_ui.dart';
 
 /// Custom dock glyphs drawn on prism_ui's own glyph engine (the package
