@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:prism_ui/prism_ui.dart';
-import 'state/showcase_state.dart';
+
+import '../showcase_widgets.dart';
+import '../state/showcase_state.dart';
 
 class GlassMotionPage extends StatefulWidget {
   const GlassMotionPage({super.key, required this.state});
@@ -23,8 +25,7 @@ class _GlassMotionPageState extends State<GlassMotionPage> {
   Widget build(BuildContext context) {
     final colors = context.colorScheme;
 
-    return PrismListView(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 120),
+    return PageList(
       children: [
         _GlassHeroLens(
           offset: _lensOffset,
@@ -36,9 +37,9 @@ class _GlassMotionPageState extends State<GlassMotionPage> {
           }),
         ),
         const SizedBox(height: 16),
-        SectionHeader(
-          title: const Text('液态玻璃档位'),
-          caption: const Text('实时切换无 / 标准 / 增强玻璃，对比底栏与控件透镜效果'),
+        const Section(
+          title: '液态玻璃档位',
+          caption: '实时切换无 / 标准 / 增强玻璃，对比底栏与控件透镜效果',
         ),
         const SizedBox(height: 8),
         SegmentedControl<int>(
@@ -57,34 +58,34 @@ class _GlassMotionPageState extends State<GlassMotionPage> {
             }
           },
           segments: const [
-            SegmentedControlSegment(value: 0, label: Text('关闭')),
-            SegmentedControlSegment(value: 1, label: Text('标准玻璃')),
-            SegmentedControlSegment(value: 2, label: Text('增强透镜')),
+            (0, '关闭'),
+            (1, '标准玻璃'),
+            (2, '增强透镜'),
           ],
         ),
         const SizedBox(height: 20),
-        SectionHeader(
-          title: const Text('胶囊分段控制器 & 弹簧手势'),
-          caption: const Text('点击或按住滑块拖动，观察物理回弹与文字同步过渡'),
+        const Section(
+          title: '胶囊分段控制器 & 弹簧手势',
+          caption: '点击或按住滑块拖动，观察物理回弹与文字同步过渡',
         ),
         const SizedBox(height: 8),
         SegmentedControl<int>(
           value: _segmentIndex,
           onChanged: (v) => setState(() => _segmentIndex = v),
           segments: const [
-            SegmentedControlSegment(value: 0, label: Text('折射')),
-            SegmentedControlSegment(value: 1, label: Text('色散')),
-            SegmentedControlSegment(value: 2, label: Text('弹簧')),
-            SegmentedControlSegment(value: 3, label: Text('高光')),
+            (0, '折射'),
+            (1, '色散'),
+            (2, '弹簧'),
+            (3, '高光'),
           ],
         ),
         const SizedBox(height: 20),
-        SectionHeader(
-          title: const Text('玻璃开关、滑块与复选框'),
-          caption: const Text('长按 Switch 开关不放，滑块会化为透明玻璃透镜'),
+        const Section(
+          title: '玻璃开关、滑块与复选框',
+          caption: '长按 Switch 开关不放，滑块会化为透明玻璃透镜',
         ),
         const SizedBox(height: 8),
-        ListGroup(
+        GroupCard(
           children: [
             ListRow(
               title: const Text('长按变透明透镜（Switch）'),
@@ -129,9 +130,9 @@ class _GlassMotionPageState extends State<GlassMotionPage> {
           ],
         ),
         const SizedBox(height: 20),
-        SectionHeader(
-          title: const Text('按钮按压膨胀反馈'),
-          caption: const Text('使用超椭圆连续圆角与统一的弹簧按压曲线'),
+        const Section(
+          title: '按钮按压膨胀反馈',
+          caption: '使用超椭圆连续圆角与统一的弹簧按压曲线',
         ),
         const SizedBox(height: 8),
         Wrap(
@@ -144,11 +145,11 @@ class _GlassMotionPageState extends State<GlassMotionPage> {
             ),
             TonalButton(
               onPressed: () {},
-              child: const Text('TonalButton'),
+              label: 'TonalButton',
             ),
-            OutlineButton(
+            OutlinedButton(
               onPressed: () {},
-              child: const Text('OutlineButton'),
+              child: const Text('OutlinedButton'),
             ),
             TextButton(
               onPressed: () {},
@@ -184,8 +185,7 @@ class _GlassHeroLens extends StatelessWidget {
         duration: const Duration(milliseconds: 350),
         curve: Curves.elasticOut,
         transform: Matrix4.translationValues(offset.dx, offset.dy, 0),
-        child: LiquidGlass(
-          borderRadius: BorderRadius.circular(28),
+        child: GlassCard(
           child: Padding(
             padding: const EdgeInsets.all(20),
             child: Column(
@@ -193,12 +193,12 @@ class _GlassHeroLens extends StatelessWidget {
               children: [
                 Text(
                   '可拖拽液态玻璃透镜',
-                  style: context.textTheme.titleLarge,
+                  style: AppTextStyle.title2.of(context, emphasized: true),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   '按住并拖动这张卡片，观察背后自定义壁纸在玻璃边缘的折射、高光与松手后的弹性回位。',
-                  style: context.textTheme.bodyMedium,
+                  style: AppTextStyle.body.of(context),
                 ),
               ],
             ),
