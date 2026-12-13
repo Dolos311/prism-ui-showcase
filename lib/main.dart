@@ -7,6 +7,7 @@ import 'pages/components_page.dart';
 import 'pages/glass_motion_page.dart';
 import 'pages/lists_routes_page.dart';
 import 'pages/wallpaper_theme_page.dart';
+import 'showcase_widgets.dart';
 import 'state/showcase_state.dart';
 import 'wallpaper_layer.dart';
 
@@ -41,16 +42,20 @@ class _PrismShowcaseAppState extends State<PrismShowcaseApp> {
           style: _state.colorStyle,
         );
 
-        final liquidGlassMode = !_state.liquidGlassEnabled
-            ? LiquidGlassMode.none
+        // Null draws no glass; standard/ultra are the two quality tiers.
+        final liquidGlass = !_state.liquidGlassEnabled
+            ? null
             : (_state.ultraGlass
-                ? LiquidGlassMode.ultra
-                : LiquidGlassMode.standard);
+                ? LiquidGlassQuality.ultra
+                : LiquidGlassQuality.standard);
 
         return PrismApp(
           title: 'Prism UI Showcase',
-          theme: ThemeData(colorScheme: colorScheme),
-          liquidGlass: liquidGlassMode,
+          theme: ThemeData(
+            colorScheme: colorScheme,
+            scaffoldBackgroundColor: const Color(0x00000000),
+          ),
+          liquidGlass: liquidGlass,
           localizationsDelegates: const [
             ShowcaseUiLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
@@ -83,6 +88,13 @@ class ShowcaseHome extends StatefulWidget {
 
 class _ShowcaseHomeState extends State<ShowcaseHome> {
   int _selectedIndex = 0;
+  final ValueNotifier<bool> _loading = ValueNotifier<bool>(false);
+
+  @override
+  void dispose() {
+    _loading.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -99,42 +111,45 @@ class _ShowcaseHomeState extends State<ShowcaseHome> {
       children: [
         PrismScaffold(
           backgroundColor: const Color(0x00000000),
-          appBar: AppBar(
-            title: Text(titles[_selectedIndex]),
+          bar: ScaffoldBar(
+            isCompact: false,
+            listenable: _loading,
+            loading: _loading,
+            backgroundColor: const Color(0x00000000),
+            builder: (context) => AppBar(
+              title: Text(titles[_selectedIndex]),
+            ),
           ),
           body: IndexedStack(
             index: _selectedIndex,
             children: pages,
           ),
         ),
-        PositionedDirectional(
-          start: 16,
-          end: 16,
-          bottom: 16,
-          child: SafeArea(
-            top: false,
-            child: NavigationDock(
-              selectedIndex: _selectedIndex,
-              onSelected: (index) => setState(() => _selectedIndex = index),
-              destinations: const [
-                NavigationDockDestination(
-                  glyph: Glyphs.sparkles,
-                  label: '玻璃动效',
-                ),
-                NavigationDockDestination(
-                  glyph: Glyphs.layers,
-                  label: '组件库',
-                ),
-                NavigationDockDestination(
-                  glyph: Glyphs.palette,
-                  label: '壁纸主题',
-                ),
-                NavigationDockDestination(
-                  glyph: Glyphs.list,
-                  label: '列表转场',
-                ),
-              ],
-            ),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: NavigationDock(
+            selectedIndex: _selectedIndex,
+            onSelected: (index) => setState(() => _selectedIndex = index),
+            destinations: const [
+              NavigationDockDestination(
+                glyph: ShowcaseGlyphs.sparkles,
+                label: '玻璃动效',
+              ),
+              NavigationDockDestination(
+                glyph: ShowcaseGlyphs.layers,
+                label: '组件库',
+              ),
+              NavigationDockDestination(
+                glyph: ShowcaseGlyphs.palette,
+                label: '壁纸主题',
+              ),
+              NavigationDockDestination(
+                glyph: ShowcaseGlyphs.list,
+                label: '列表转场',
+              ),
+            ],
           ),
         ),
       ],
