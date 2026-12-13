@@ -2,6 +2,8 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:prism_ui/prism_ui.dart';
+
+import '../showcase_widgets.dart';
 import '../state/showcase_state.dart';
 
 class WallpaperThemePage extends StatelessWidget {
@@ -29,12 +31,11 @@ class WallpaperThemePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PrismListView(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 120),
+    return PageList(
       children: [
-        SectionHeader(
-          title: const Text('自定义壁纸（用于观察液态玻璃折射）'),
-          caption: const Text('可从安卓相册选图，或切换高对比度内置动态壁纸'),
+        const Section(
+          title: '自定义壁纸（用于观察液态玻璃折射）',
+          caption: '可从安卓相册选图，或切换高对比度内置动态壁纸',
         ),
         const SizedBox(height: 8),
         Row(
@@ -49,32 +50,33 @@ class WallpaperThemePage extends StatelessWidget {
               const SizedBox(width: 12),
               TonalButton(
                 onPressed: state.clearCustomWallpaper,
-                child: const Text('恢复内置'),
+                label: '恢复内置',
               ),
             ],
           ],
         ),
         const SizedBox(height: 12),
-        ListGroup(
+        GroupCard(
           children: [
             for (final preset in PresetWallpaper.values)
-              ListRow(
+              TapRow(
                 title: Text(preset.title),
                 subtitle: Text(preset.subtitle),
-                trailing: state.customWallpaper == null && state.preset == preset
-                    ? const Icon(Glyphs.check)
+                trailing: state.customWallpaper == null &&
+                        state.preset == preset
+                    ? const GlyphIcon(Glyphs.check)
                     : null,
                 onTap: () => state.selectPreset(preset),
               ),
           ],
         ),
         const SizedBox(height: 20),
-        SectionHeader(
-          title: const Text('壁纸模糊与压暗调节'),
-          caption: const Text('调低模糊度可更直观看到玻璃边缘的像素折射效果'),
+        const Section(
+          title: '壁纸模糊与压暗调节',
+          caption: '调低模糊度可更直观看到玻璃边缘的像素折射效果',
         ),
         const SizedBox(height: 8),
-        ListGroup(
+        GroupCard(
           children: [
             ListRow(
               title: const Text('背景高斯模糊'),
@@ -101,17 +103,17 @@ class WallpaperThemePage extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 20),
-        SectionHeader(
-          title: const Text('外观与 4 套 ColorStyle 风格'),
-          caption: const Text('单一种子色自动推导出全套浅色/深色配色'),
+        const Section(
+          title: '外观与 4 套 ColorStyle 风格',
+          caption: '单一种子色自动推导出全套浅色/深色配色',
         ),
         const SizedBox(height: 8),
         SegmentedControl<Brightness>(
           value: state.brightness,
           onChanged: state.setBrightness,
           segments: const [
-            SegmentedControlSegment(value: Brightness.light, label: Text('浅色模式')),
-            SegmentedControlSegment(value: Brightness.dark, label: Text('深色模式')),
+            (Brightness.light, '浅色模式'),
+            (Brightness.dark, '深色模式'),
           ],
         ),
         const SizedBox(height: 12),
@@ -119,10 +121,10 @@ class WallpaperThemePage extends StatelessWidget {
           value: state.colorStyle,
           onChanged: state.setColorStyle,
           segments: const [
-            SegmentedControlSegment(value: ColorStyle.vivid, label: Text('Vivid')),
-            SegmentedControlSegment(value: ColorStyle.tinted, label: Text('Tinted')),
-            SegmentedControlSegment(value: ColorStyle.soft, label: Text('Soft')),
-            SegmentedControlSegment(value: ColorStyle.monochrome, label: Text('Mono')),
+            (ColorStyle.vivid, 'Vivid'),
+            (ColorStyle.tinted, 'Tinted'),
+            (ColorStyle.soft, 'Soft'),
+            (ColorStyle.monochrome, 'Mono'),
           ],
         ),
         const SizedBox(height: 16),
