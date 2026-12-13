@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 import 'package:flutter/widgets.dart';
-import '../state/showcase_state.dart';
+import 'state/showcase_state.dart';
 
 /// Renders either the user-selected gallery wallpaper or a crisp,
 /// high-contrast procedural wallpaper behind the Prism UI foreground
