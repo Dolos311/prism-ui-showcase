@@ -1,0 +1,30 @@
+name: Build Prism UI Showcase APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Scaffold Android platform
+        run: |
+          cp android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml
+          cp android/app/src/main/kotlin/com/example/prism_ui_showcase/MainActivity.kt /tmp/MainActivity.kt
+          flutter create . --platforms=android
+          cp /tmp/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          cp /tmp/MainActivity.kt android/app/src/main/kotlin/com/example/prism_ui_showcase/MainActivity.kt
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prism-ui-showcase-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 7
